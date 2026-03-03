@@ -1,0 +1,111 @@
+{
+  "type": "FeatureCollection",
+  "name": "philippine_fault_lines",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Philippine Fault Zone - Northern Luzon"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.2, 18.6],
+          [121.9, 17.9],
+          [122.6, 16.6],
+          [123.2, 15.2]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Philippine Fault Zone - Visayas"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [123.2, 15.2],
+          [124.3, 13.8],
+          [125.3, 12.3],
+          [126.0, 10.7]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Philippine Fault Zone - Mindanao"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [126.0, 10.7],
+          [126.4, 9.2],
+          [126.2, 8.0],
+          [125.6, 6.7]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West Valley Fault"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.02, 15.2],
+          [121.07, 14.95],
+          [121.11, 14.68],
+          [121.14, 14.44]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "East Valley Fault"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [121.1, 15.1],
+          [121.15, 14.9],
+          [121.2, 14.7],
+          [121.23, 14.5]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Cotabato Fault System"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [124.0, 7.7],
+          [124.3, 7.3],
+          [124.8, 6.9],
+          [125.2, 6.4]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Central Negros Fault"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [123.0, 11.3],
+          [123.1, 10.9],
+          [123.2, 10.4],
+          [123.3, 10.0]
+        ]
+      }
+    }
+  ]
+}

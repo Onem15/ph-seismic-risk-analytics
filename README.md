@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PH Seismic Frequency & Probability Analyzer
 
-## Getting Started
+Production-ready Next.js dashboard for statistical seismic analysis in the Philippines using historical USGS earthquake data.
 
-First, run the development server:
+## Scientific Scope
+
+This system computes statistical patterns. It does **not** perform deterministic earthquake prediction.
+
+Required disclaimer shown in UI:
+
+> "This application provides statistical seismic analysis based on historical data. It does not predict specific earthquake events."
+
+## Features
+
+- USGS GeoJSON ingestion through backend API route with query-based caching
+- Filter controls:
+  - Date range
+  - Minimum magnitude
+  - Geographic bounding box (Philippines defaults)
+- Gutenberg-Richter frequency-magnitude model:
+  - Magnitude binning
+  - Cumulative frequency distribution
+  - Manual linear regression for `log10(N) = a - bM`
+  - Outputs: a-value, b-value, R-squared
+- Trend forecasting:
+  - Daily/weekly aggregation
+  - Optional moving average smoothing
+  - Linear regression slope + trend classification
+- Poisson model:
+  - `P = 1 - e^(-lambda * t)`
+  - User-defined forecast window
+- Fault proximity scoring:
+  - Philippine fault line JSON dataset
+  - Nearest line distance via Haversine-compatible planar segment distance
+  - Proximity classes and multipliers
+- Composite risk scoring:
+  - Frequency, magnitude, shallow depth ratio, trend factor
+  - Fault proximity multiplier
+  - Classification: Low / Moderate / Elevated / High
+- Visualizations:
+  - KPI cards
+  - Time-series trend chart
+  - Gutenberg-Richter log plot + fitted line
+  - Magnitude histogram
+  - Interactive Leaflet map with:
+    - Cluster marker mode
+    - Heatmap mode
+    - Fault-line overlay
+    - Click-to-select location for fault scoring
+
+## Tech Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Recharts
+- Leaflet + React Leaflet + leaflet.heat
+
+## Project Structure
+
+- `src/app/api/earthquakes/route.ts` - USGS fetch + cache + response mapping
+- `src/components/SeismicDashboard.tsx` - main dashboard UI and analytics wiring
+- `src/components/SeismicMap.tsx` - map modes and fault overlays
+- `src/data/philippineFaults.json` - Philippine fault-line dataset
+- `src/utils/gutenbergRichter.ts`
+- `src/utils/poisson.ts`
+- `src/utils/regression.ts`
+- `src/utils/faultDistance.ts`
+- `src/utils/riskModel.ts`
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
